@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
     title: TITLE,
     description: 'Inscripción por QR y rueda de ganadores sobre Supabase. Open source, licencia MIT.',
-    images: [{ url: asset('share.jpg'), width: 1440, height: 900 }],
+    images: [{ url: asset('wheel.png'), width: 1204, height: 983 }],
   },
   twitter: { card: 'summary_large_image' },
   other: { 'site-kind': 'software', 'page-type': 'software' },
