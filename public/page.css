@@ -31,6 +31,10 @@
 #como-funciona .panel { --p-h: 336px; }
 @media (min-width: 1024px) and (max-width: 1279px) { #como-funciona .panel { --p-h: 300px; } }
 #como-funciona .panel > .frame__img { object-position: 50% 50%; }
+/* the hub is held still (pulse none): it draws its still at once, no colour easing in as it is scrolled into view */
+#como-funciona .dg, #como-funciona .dg *, #como-funciona .dg *::before, #como-funciona .dg *::after { transition: none !important; }
+/* a phone: the winner photo's panel a little lower, so the 2x2 stays within its two screens */
+@media (max-width: 639px) { #como-funciona .panel:has(> .frame__img) { --p-h: 170px; } }
 /* a phone keeps the checklist's first three rows whole in its 220px panel */
 @media (max-width: 639px) { #como-funciona .panel { --p-h: 220px; } #como-funciona .ui-check:nth-child(n+4) { display: none; } }
 
