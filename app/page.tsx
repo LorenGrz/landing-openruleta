@@ -52,6 +52,7 @@ const MAIN_ACTION = 'Ver el repo en GitHub';
 
 const TABLE_DIAGRAM = {
   layout: 'hub',
+  motion: { pulse: 'none' },
   alt: 'La tabla participants de Supabase en el centro: el formulario inserta, la rueda marca ganadores, el reinicio los limpia y el CSV los exporta.',
   center: { label: 'participants', icon: 'supabase' },
   spokes: [
@@ -556,11 +557,11 @@ export default function Home() {
               <ol className="span-6 start-7 deploy__steps">
                 {DEPLOY_STEPS.map((step, i) => (
                   <li key={step.title}>
-                    <span className="step-num">{i + 1}</span>
-                    <div>
-                      <h3>{step.title}</h3>
-                      <p>{step.body}</p>
-                    </div>
+                    <h3>
+                      <span className="step-num">{i + 1}</span>
+                      {step.title}
+                    </h3>
+                    <p>{step.body}</p>
                   </li>
                 ))}
               </ol>

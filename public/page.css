@@ -42,12 +42,12 @@
 #instalar .stack-row { margin-top: var(--s-8); }
 
 /* #deploy: the setup panel on the lit ground left, the four steps on the lead's split line */
-#deploy .deploy__body { margin-top: var(--s-7); align-items: center; }
+#deploy .deploy__body { margin-top: var(--s-7); align-items: start; }
 #deploy .frame--lit { --ratio: 72%; }
 @media (max-width: 639px) { #deploy .frame--lit { --ratio: 100%; } }
 #deploy .deploy__steps { display: grid; gap: var(--s-6); margin: 0; padding: 0; list-style: none; }
-#deploy .deploy__steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: start; }
-#deploy .deploy__steps h3 { font-size: var(--t-card); line-height: 1.3; }
+#deploy .deploy__steps h3 { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-card); line-height: 1.3; }
+#deploy .deploy__steps .step-num { flex: none; }
 #deploy .deploy__steps p { margin-top: var(--s-2); }
 
 /* #preguntas */
