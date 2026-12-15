@@ -26,8 +26,8 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
 ## Notas
 
 - Paleta azul/blanca que sigue los tokens de OpenRuleta
-  (`packages/ui/src/theme.css`), no la del resto de las landings. Fuente
-  Montserrat, igual que las apps.
+  (`packages/ui/src/theme.css`), pasada por `start.mjs brand` del taste skill
+  (ver "Diseño"). Fuente Instrument Sans + DM Mono: taste veta Montserrat.
 - Capturas en `public/` (`form.png`, `wheel.png`, `winner.png`): la de la rueda
   se sacó con datos de ejemplo (figuras históricas), no con asistentes reales.
 - El dato del evento (Data Saturday LATAM Argentina 2026, ~300 inscripciones en
@@ -35,7 +35,54 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
   prueba de carga posterior; la landing muestra los 1000 como número destacado y
   los ~300 como contexto del evento — sin dar a entender que 300 sea un tope.
 
+## Diseño (taste skill 2.5.1)
+
+La página se rediseñó con el taste skill (`design-taste-frontend`) sobre el
+mismo Next 16 con export estático. Tailwind se sacó: el kit del skill es el único
+sistema de diseño.
+
+- Kit en `public/assets/`: copias sin editar de `<skill>/assets/` (system, ui y
+  sus fragmentos, motion, backgrounds, layout, diagrams, effects, moments, icons).
+  El gate falla si se editan (`kit-edited`); los ajustes van en `public/page.css`.
+- `app/layout.tsx` enlaza los CSS del kit, el bloque `:root` que imprimió
+  `start.mjs brand --page software --bg "#f6f8fc" --ink "#0b1220" --accent "#2563eb"
+  --surface "#ffffff" --muted "#5b6472" --type instrument --radius soft`, las flags
+  del head y `backgrounds.js`. `components/KitScripts.tsx` agrega los módulos del
+  kit (system, motion, layout, diagrams/mount) en un `useEffect`, después de
+  hidratar, porque modifican el DOM.
+- `basePath`: `next.config.js` lo pone solo en Actions; los archivos de `public/`
+  pasan por `asset()` de `app/base.ts`, que agrega el mismo prefijo.
+- Deal: hero `centred` con `painterly-landscape` detrás de la captura del form,
+  nav `nav-centre`, footer `footer-dark` con `close-type`, ritmo `space`, botones
+  `solid`, ground `sand`, cards sobre `gradient-mesh`, `bg-band` en
+  `#como-funciona` y `bg-dusk` en `#preguntas`. Moments: `liquid-type` en
+  `#evento` y `marquee-row` (el stack) al pie de `#instalar`.
+- Logo: el dado (`casino` de Material Symbols) que ya usaba la landing, en
+  `components/Logo.tsx` y `public/favicon.svg`. Los íconos de herramientas los
+  bajó `icons.mjs scan` a `public/assets/icons/`.
+- La captura de la rueda sigue siendo la de datos de ejemplo, pero la página ya
+  no lo aclara en una nota (taste no admite notas de muestra).
+
+### Volver a correr el gate
+
+Node 22, como el CI. `S` es la carpeta del skill
+(`~/.claude/skills/design-taste-frontend`).
+
+```bash
+npm run build                      # siempre antes del gate: revisa out/
+node $S/scripts/gate.mjs out/index.html
+# sin .taste-skill/ (otro clon), armarlo primero:
+node $S/scripts/gate.mjs --start out/index.html --root out --kind software \
+  --category "sorteo para eventos" --primary "Ver el repo en GitHub"
+```
+
+Los waivers van en `.taste-skill/waivers.json`, cada uno con su motivo.
+`.taste-skill/` y `shots/` están en `.gitignore`.
+
 ## Última revisión
+
+2026-12-15 — rediseño con el taste skill: kit en `public/assets/`, sin
+Tailwind, copy reescrito con los mismos datos.
 
 2026-09-07 — el número destacado pasa a 1000 (prueba de carga); los ~300 del
 evento quedan como contexto.

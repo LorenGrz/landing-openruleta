@@ -2,3 +2,19 @@ node_modules/
 out/
 .next/
 *.tsbuildinfo
+
+# env files
+.env*
+
+# logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+
+# OS and editor files
+.DS_Store
+.vscode/
+
+# taste skill work files (gate state, checker crops, screenshots)
+.taste-skill/
+shots/
