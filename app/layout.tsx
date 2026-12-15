@@ -64,6 +64,7 @@ const FRAGMENT_CSS = [
   'assets/ui/toggles/fragment.css',
   'assets/ui/checklist/fragment.css',
   'assets/ui/terminal-run/fragment.css',
+  'assets/ui/integrations/fragment.css',
   'assets/diagrams/diagram.css',
 ];
 

@@ -63,10 +63,17 @@ const TABLE_DIAGRAM = {
 };
 
 const DEPLOY_STEPS = [
-  { icon: 'vercel.svg', title: 'Importá el repo de GitHub en Vercel', body: 'Root Directory: apps/form. Vercel detecta Next.js solo.' },
-  { icon: 'supabase.svg', title: 'Cargá las variables de Supabase', body: 'NEXT_PUBLIC_SUPABASE_URL y SUPABASE_ANON_KEY, segura en público.' },
-  { icon: 'ui-clock.svg', title: 'Dejá el cron que mantiene activo Supabase', body: 'apps/form/vercel.json pega a /api/ping una vez por día, y el proyecto gratuito no se pausa.' },
-  { icon: 'ui-qr-code.svg', title: 'Compartí el QR en el evento', body: 'Un QR a la URL del deploy, en una slide del evento.' },
+  { title: 'Importá el repo de GitHub en Vercel', body: 'Root Directory: apps/form. Vercel detecta Next.js solo.' },
+  { title: 'Cargá las variables de Supabase', body: 'NEXT_PUBLIC_SUPABASE_URL y SUPABASE_ANON_KEY, segura en público.' },
+  { title: 'Dejá el cron que mantiene activo Supabase', body: 'apps/form/vercel.json pega a /api/ping una vez por día, y el proyecto gratuito no se pausa.' },
+  { title: 'Compartí el QR en el evento', body: 'Un QR a la URL del deploy, en una slide del evento.' },
+];
+
+const DEPLOY_APPS = [
+  { icon: 'github.svg', name: 'GitHub', sub: 'LorenGrz/OpenRuleta importado', target: false },
+  { icon: 'vercel.svg', name: 'Vercel', sub: 'Root Directory: apps/form', target: false },
+  { icon: 'supabase.svg', name: 'Supabase', sub: 'URL y anon key en variables', target: false },
+  { icon: 'ui-clock.svg', name: 'Cron diario', sub: '/api/ping una vez por día', target: true },
 ];
 
 const STACK = [
@@ -502,16 +509,61 @@ export default function Home() {
                 nuevas cada pocos segundos.
               </p>
             </div>
-            <div className="grid deploy__steps">
-              {DEPLOY_STEPS.map((step) => (
-                <article className="card card--row card--open span-3 m-nolift" key={step.title}>
-                  <span className="ic-tile ic-tile--48">
-                    <img className="ic" src={asset('assets/icons/' + step.icon)} alt="" width={29} height={29} />
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </article>
-              ))}
+            <div className="grid deploy__body">
+              <div
+                className="frame frame--split frame--lit span-6"
+                role="img"
+                aria-label="El deploy de apps/form: el repo de GitHub, Vercel y Supabase conectados, y el cron diario que se conecta a /api/ping"
+              >
+                <div className="stage">
+                  <div className="at-rise fit" style={{ '--fit-max': '440px', '--ay': '40px' }}>
+                    <div className="ui ui-panel ui-apps" data-ui="integrations">
+                      <div className="ui-head">
+                        <div className="ui-title">Deploy de apps/form</div>
+                        <span className="ui-spacer" />
+                        <div className="ui-meta" data-apps-count="">
+                          3 conectados
+                        </div>
+                      </div>
+                      <ul className="ui-apps__list">
+                        {DEPLOY_APPS.map((app) => (
+                          <li
+                            className={app.target ? 'ui-app' : 'ui-app is-on'}
+                            data-apps-target={app.target ? '' : undefined}
+                            key={app.name}
+                          >
+                            <span className="ui-logo ui-logo--sm">
+                              <img src={asset('assets/icons/' + app.icon)} alt="" width={20} height={20} />
+                            </span>
+                            <span className="ui-app__text">
+                              <span className="ui-app__name">{app.name}</span>
+                              <span className="ui-app__sub">{app.sub}</span>
+                            </span>
+                            <span className="ui-app__state">
+                              <span className="ui-chip ui-app__on">Conectado</span>
+                              <button className="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabIndex={-1}>
+                                <span className="ui-spin ui-app__spin" aria-hidden="true" />
+                                <span>Conectar</span>
+                              </button>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ol className="span-6 start-7 deploy__steps">
+                {DEPLOY_STEPS.map((step, i) => (
+                  <li key={step.title}>
+                    <span className="step-num">{i + 1}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
