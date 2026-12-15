@@ -15,6 +15,8 @@
 .shot-win__dots { display: inline-flex; gap: 6px; }
 .shot-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / .22); }
 .shot-win img { display: block; width: 100%; height: auto; }
+/* the lead is text people read: the ink at 7:1, never the grey */
+.hero--centred .hero__lead { color: var(--ink); }
 
 /* #rueda: the wheel screenshot as the app frame across the .wrap, cut by its frame's foot */
 #rueda .rueda__lead, #deploy .deploy__lead { font-size: var(--t-lead); line-height: 1.5; }
@@ -28,17 +30,21 @@
 /* #como-funciona: one panel height for the card group */
 #como-funciona .panel { --p-h: 336px; }
 #como-funciona .panel > .frame__img { object-position: 50% 50%; }
-@media (max-width: 639px) { #como-funciona .panel { --p-h: 220px; } }
+/* a phone keeps the checklist's first three rows whole in its 220px panel */
+@media (max-width: 639px) { #como-funciona .panel { --p-h: 220px; } #como-funciona .ui-check:nth-child(n+4) { display: none; } }
 
 /* #instalar: the stack row under the split */
 #instalar .split-col > .link { align-self: flex-start; }
+/* the terminal's frame keeps the split's 5:4 on the lit ground (frame--lit alone is 2:1) */
+#instalar .frame--lit { --ratio: 80%; }
+@media (max-width: 639px) { #instalar .frame--lit { --ratio: 100%; } }
 #instalar .stack-row { margin-top: var(--s-8); }
 
-/* #deploy: the timeline band, then the four steps on span-3 */
-#deploy .deploy__panel { margin-top: var(--s-7); }
-#deploy .deploy__steps { margin-top: var(--s-7); padding: 0; list-style: none; }
-#deploy .deploy__steps h3 { margin-top: var(--s-4); font-size: var(--t-card); line-height: 1.3; }
-#deploy .deploy__steps p { margin-top: var(--s-2); }
+/* #deploy: the four steps on span-3, each with its tool's icon */
+#deploy .deploy__steps { margin-top: var(--s-7); }
+#deploy .deploy__steps .ic-tile { margin-bottom: var(--s-4); }
 
 /* #preguntas */
 #preguntas .split-col > .link { align-self: flex-start; }
+/* on a phone the answers sit over the dusk ground's bright part: a surface panel keeps them at 4.5:1 */
+@media (max-width: 639px) { #preguntas .faq { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-2) var(--s-5); } }

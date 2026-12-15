@@ -48,7 +48,7 @@ const STILL = '{"drift":0,"speed":0}';
 const PAINTING = '{"bg":"#a3b0b6","accent":"#c49a6c"}';
 const PAINTING_PARAMS = '{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62}';
 
-const MAIN_ACTION = 'Ver OpenRuleta en GitHub';
+const MAIN_ACTION = 'Ver el repo en GitHub';
 
 const TABLE_DIAGRAM = {
   layout: 'hub',
@@ -62,23 +62,11 @@ const TABLE_DIAGRAM = {
   ],
 };
 
-const DEPLOY_DIAGRAM = {
-  layout: 'timeline',
-  size: 'band',
-  alt: 'Los cuatro pasos del deploy: el repo importado en Vercel, las variables de Supabase, el cron diario y el QR a la URL.',
-  steps: [
-    { label: 'Repo importado', sub: 'apps/form', icon: 'vercel' },
-    { label: 'Variables', sub: 'URL + anon key', icon: 'supabase' },
-    { label: 'Cron diario', sub: '/api/ping', icon: 'ui:clock' },
-    { label: 'QR a la URL', sub: 'en una slide', icon: 'ui:qr-code' },
-  ],
-};
-
 const DEPLOY_STEPS = [
-  { title: 'Importá el repo en Vercel', body: 'Root Directory: apps/form. Vercel detecta Next.js solo.' },
-  { title: 'Cargá las variables', body: 'NEXT_PUBLIC_SUPABASE_URL y SUPABASE_ANON_KEY, segura en público.' },
-  { title: 'Dejá el cron', body: 'apps/form/vercel.json pega a /api/ping una vez por día.' },
-  { title: 'Compartí el QR', body: 'Un QR a la URL del deploy, en una slide del evento.' },
+  { icon: 'vercel.svg', title: 'Importá el repo de GitHub en Vercel', body: 'Root Directory: apps/form. Vercel detecta Next.js solo.' },
+  { icon: 'supabase.svg', title: 'Cargá las variables de Supabase', body: 'NEXT_PUBLIC_SUPABASE_URL y SUPABASE_ANON_KEY, segura en público.' },
+  { icon: 'ui-clock.svg', title: 'Dejá el cron que mantiene activo Supabase', body: 'apps/form/vercel.json pega a /api/ping una vez por día, y el proyecto gratuito no se pausa.' },
+  { icon: 'ui-qr-code.svg', title: 'Compartí el QR en el evento', body: 'Un QR a la URL del deploy, en una slide del evento.' },
 ];
 
 const STACK = [
@@ -94,7 +82,7 @@ const STACK = [
 
 const FAQ = [
   {
-    q: '¿Necesito un servidor propio?',
+    q: '¿Necesito un servidor para el sorteo?',
     a: 'No. Supabase hace de backend: el formulario se deploya en Vercel y la rueda corre en tu máquina.',
   },
   {
@@ -102,16 +90,16 @@ const FAQ = [
     a: 'Nada extra: todo entra en el plan gratuito de Supabase, con un solo proyecto.',
   },
   {
-    q: '¿Qué datos pide el formulario?',
+    q: '¿Qué datos pide el formulario del evento?',
     a: 'Nombre, email y los últimos 3 dígitos del documento, completados desde el celular.',
   },
   {
-    q: '¿Y si alguien se anota dos veces?',
-    a: 'Un índice único por email rechaza el duplicado con un 409. Un honeypot frena a los bots.',
+    q: '¿Qué pasa con una inscripción repetida?',
+    a: 'Un índice único por email la rechaza con un 409, y un honeypot frena a los bots.',
   },
   {
-    q: '¿Puedo poner la rueda en internet?',
-    a: 'Sí, detrás de HTTP Basic Auth con una variable de entorno: usa la service_role key, que lee, actualiza y borra.',
+    q: '¿Puedo poner la rueda del sorteo en internet?',
+    a: 'Sí, detrás de HTTP Basic Auth con una variable de entorno, porque su service_role key lee, actualiza y borra.',
   },
 ];
 
@@ -140,7 +128,7 @@ export default function Home() {
             </div>
             <div className="nav__item">
               <a className="nav__link" href="#como-funciona">
-                Arquitectura
+                Apps
               </a>
             </div>
             <div className="nav__item">
@@ -268,7 +256,7 @@ export default function Home() {
             <div className="group">
               <div className="section-head">
                 <h2 id="como-h">
-                  Arquitectura de dos apps y una tabla. <span className="muted">Sin backend propio.</span>
+                  OpenRuleta en dos apps y una tabla. <span className="muted">Sin backend propio.</span>
                 </h2>
               </div>
               <div className="grid">
@@ -293,15 +281,14 @@ export default function Home() {
                             <div className="ui-title">Permisos de la anon key</div>
                             <span className="ui-spacer" />
                             <div className="ui-meta" data-tg-count="">
-                              1 de 4 activos
+                              1 de 3 activos
                             </div>
                           </div>
                           <ul className="ui-toggles__list">
                             {[
                               ['INSERT en participants', 'Lo que hace el formulario', true],
                               ['SELECT', 'Leer la lista', false],
-                              ['UPDATE', 'Marcar ganadores', false],
-                              ['DELETE', 'Borrar inscripciones', false],
+                              ['UPDATE y DELETE', 'Marcar o borrar inscripciones', false],
                             ].map(([label, sub, on]) => (
                               <li className="ui-tg" key={String(label)}>
                                 <span className="ui-tg__text">
@@ -326,7 +313,7 @@ export default function Home() {
                   </div>
                 </article>
                 <article className="card card--row card--open span-6 m-nolift">
-                  <h3>Sortea y exporta los ganadores</h3>
+                  <h3>Exporta los ganadores de cada sorteo</h3>
                   <p>Al ganar, el premio ya viene con el título del sorteo. Confirmás y exportás el CSV.</p>
                   <div className="panel">
                     <img
@@ -345,14 +332,14 @@ export default function Home() {
             </div>
             <div className="grid">
               <article className="card card--row card--open span-6 m-nolift">
-                <h3>Guarda todo en public.participants</h3>
+                <h3>Guarda cada inscripción en participants</h3>
                 <p>El form inserta y la rueda marca won_at y prize. Reiniciar sorteo limpia a los ganadores.</p>
                 <div className="panel">
-                  <div className="dg" data-diagram={JSON.stringify(TABLE_DIAGRAM)} />
+                  <div className="dg" data-diagram={JSON.stringify(TABLE_DIAGRAM)} data-dg-still="" />
                 </div>
               </article>
               <article className="card card--row card--open span-6 m-nolift">
-                <h3>Cambia el evento en un archivo</h3>
+                <h3>Configura el sorteo en un archivo</h3>
                 <p>packages/config/src/index.ts guarda nombre, textos, sponsors, tiempos de la rueda y confeti.</p>
                 <div
                   className="panel"
@@ -406,7 +393,7 @@ export default function Home() {
           <div className="wrap">
             <div className="grid">
               <div className="span-5 split-col">
-                <h2 id="instalar-h">Instalación local con pnpm</h2>
+                <h2 id="instalar-h">Instalación local con Supabase</h2>
                 <p className="t-lead">
                   Cloná el repo, corré supabase/schema.sql en el SQL Editor de Supabase y cada app lee su propio
                   .env.local.
@@ -418,7 +405,7 @@ export default function Home() {
                 </a>
               </div>
               <div
-                className="frame frame--split span-6 start-7"
+                className="frame frame--split frame--lit span-6 start-7"
                 role="img"
                 aria-label="Una terminal en el repo OpenRuleta: pnpm install, el schema de Supabase, los dos .env.local y las dos apps en los puertos 3000 y 3100"
               >
@@ -515,18 +502,17 @@ export default function Home() {
                 nuevas cada pocos segundos.
               </p>
             </div>
-            <div className="panel deploy__panel">
-              <div className="dg" data-diagram={JSON.stringify(DEPLOY_DIAGRAM)} />
-            </div>
-            <ol className="grid deploy__steps">
-              {DEPLOY_STEPS.map((step, i) => (
-                <li className="span-3" key={step.title}>
-                  <span className="step-num">{i + 1}</span>
+            <div className="grid deploy__steps">
+              {DEPLOY_STEPS.map((step) => (
+                <article className="card card--row card--open span-3 m-nolift" key={step.title}>
+                  <span className="ic-tile ic-tile--48">
+                    <img className="ic" src={asset('assets/icons/' + step.icon)} alt="" width={29} height={29} />
+                  </span>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
-                </li>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
@@ -534,7 +520,7 @@ export default function Home() {
           <div className="wrap">
             <div className="grid">
               <div className="span-5 split-col">
-                <h2 id="preguntas-h">Preguntas sobre OpenRuleta</h2>
+                <h2 id="preguntas-h">Preguntas sobre el sorteo</h2>
                 <p className="t-lead">Lo que conviene saber antes de usarlo en tu evento.</p>
                 <a className="link" href={EMAIL}>
                   Escribir por email
@@ -574,7 +560,7 @@ export default function Home() {
                 </a>
                 <p className="footer__lede">Sorteos para eventos, de la inscripción a la rueda.</p>
               </div>
-              <div className="span-2 footer__col">
+              <div className="span-2 start-7 footer__col">
                 <h3>Producto</h3>
                 <ul>
                   <li>
@@ -584,7 +570,7 @@ export default function Home() {
                     <a href="#evento">Inscripciones</a>
                   </li>
                   <li>
-                    <a href="#como-funciona">Arquitectura</a>
+                    <a href="#como-funciona">Apps</a>
                   </li>
                 </ul>
               </div>
@@ -622,6 +608,12 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <nav className="actionbar" aria-label="Acciones rápidas">
+        <a className="btn btn--primary" href={REPO}>
+          {MAIN_ACTION}
+        </a>
+      </nav>
     </>
   );
 }
