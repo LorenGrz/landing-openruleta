@@ -59,14 +59,7 @@ const KIT_CSS = [
   'assets/icons/icon.css',
 ];
 
-const FRAGMENT_CSS = [
-  'assets/ui/base.css',
-  'assets/ui/toggles/fragment.css',
-  'assets/ui/checklist/fragment.css',
-  'assets/ui/terminal-run/fragment.css',
-  'assets/ui/integrations/fragment.css',
-  'assets/diagrams/diagram.css',
-];
+const FRAGMENT_CSS = ['assets/diagrams/diagram.css'];
 
 const MODULE_PRELOAD = [
   'assets/moments/moments.js',

@@ -28,8 +28,16 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
 - Paleta azul/blanca que sigue los tokens de OpenRuleta
   (`packages/ui/src/theme.css`), pasada por `start.mjs brand` del taste skill
   (ver "Diseño"). Fuente Instrument Sans + DM Mono: taste veta Montserrat.
-- Capturas en `public/` (`form.png`, `wheel.png`, `winner.png`): la de la rueda
-  se sacó con datos de ejemplo (figuras históricas), no con asistentes reales.
+- Solo capturas reales, nada de pantallas armadas con HTML. Las tres de
+  `public/` son copias de `docs/` del repo de la app (no hay app en vivo para
+  capturar): `form-ticket.png` (hero, el ticket de confirmación del form),
+  `wheel.png` (`#rueda`, con datos de ejemplo: figuras históricas) y
+  `winner.png` (`docs/winner-modal.png`, card de ganadores). `docs/form.png`
+  de la app no se usa: dice "Last 3 digits of your ID" y la app ya guarda el
+  documento completo.
+- Secciones: hero, `#rueda`, `#evento`, `#como-funciona` (fila 1: captura del
+  ganador y diagrama de `participants`; fila 2: dos cards de texto),
+  `#instalar`, `#deploy` (cuatro pasos), `#preguntas`, footer.
 - El dato del evento (Data Saturday LATAM Argentina 2026, ~300 inscripciones en
   simultáneo) es el uso real y va nombrado, a pedido de Loren. Los 1000 son una
   prueba de carga posterior; la landing muestra los 1000 como número destacado y
@@ -52,10 +60,11 @@ sistema de diseño.
   hidratar, porque modifican el DOM.
 - `basePath`: `next.config.js` lo pone solo en Actions; los archivos de `public/`
   pasan por `asset()` de `app/base.ts`, que agrega el mismo prefijo.
-- Deal: hero `centred` con `painterly-landscape` detrás de la captura del form,
+- Deal: hero `centred` con `painterly-landscape` detrás de la captura del ticket,
   nav `nav-centre`, footer `footer-dark` con `close-type`, ritmo `space`, botones
-  `solid`, ground `sand`, cards sobre `gradient-mesh`, `bg-band` en
-  `#como-funciona` y `bg-dusk` en `#preguntas`. Moments: `liquid-type` en
+  `solid`, ground `sand`, `bg-band` en
+  `#como-funciona` y `bg-dusk` en `#preguntas`. Sin fragmentos `ui/` del kit
+  (eran mocks de la app) y sin `gradient-mesh` (solo los sostenía). Moments: `liquid-type` en
   `#evento` y `marquee-row` (el stack) al pie de `#instalar`.
 - Logo: el dado (`casino` de Material Symbols) que ya usaba la landing, en
   `components/Logo.tsx` y `public/favicon.svg`. Los íconos de herramientas los
@@ -80,6 +89,11 @@ Los waivers van en `.taste-skill/waivers.json`, cada uno con su motivo.
 `.taste-skill/` y `shots/` están en `.gitignore`.
 
 ## Última revisión
+
+2026-12-16 — solo contenido real: fuera los mocks HTML (permisos de la anon
+key, checklist de config, terminal, panel de deploy) y la barra de ventana del
+hero; el hero muestra el ticket real; Node 24+, documento completo y el póster
+QR (`pnpm poster` + Show QR) según el repo de la app.
 
 2026-12-15 — rediseño con el taste skill: kit en `public/assets/`, sin
 Tailwind, copy reescrito con los mismos datos.
