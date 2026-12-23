@@ -25,70 +25,52 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
 
 ## Notas
 
-- Paleta azul/blanca que sigue los tokens de OpenRuleta
-  (`packages/ui/src/theme.css`), pasada por `start.mjs brand` del taste skill
-  (ver "Diseño"). Fuente Instrument Sans + DM Mono: taste veta Montserrat.
+- Paleta clara de OpenRuleta (`packages/ui/src/theme.css` del repo de la app):
+  blanco, `tint` `#eef2fb`, `ink` `#0b1220` y el azul `primary` `#2563eb`, en
+  `tailwind.config.ts` con los mismos nombres. Fuente Montserrat (400-700), la
+  misma que cargan las dos apps. Logo: el ícono de la rueda de la app
+  (`apps/*/src/app/icon.svg`), copiado a `public/icon.svg` (también favicon).
 - Solo capturas reales, nada de pantallas armadas con HTML. Las tres de
   `public/` son copias de `docs/` del repo de la app (no hay app en vivo para
-  capturar): `form-ticket.png` (hero, el ticket de confirmación del form),
-  `wheel.png` (`#rueda`, con datos de ejemplo: figuras históricas) y
-  `winner.png` (`docs/winner-modal.png`, card de ganadores). `docs/form.png`
-  de la app no se usa: dice "Last 3 digits of your ID" y la app ya guarda el
+  capturar): `wheel.png` (hero, con datos de ejemplo: figuras históricas),
+  `winner.png` (`docs/winner-modal.png`, "3 pasos") y `form-ticket.png`
+  (el ticket de confirmación del form, "Lo que trae"). `docs/form.png` de la
+  app no se usa: dice "Last 3 digits of your ID" y la app ya guarda el
   documento completo.
-- Secciones: hero, `#rueda`, `#evento`, `#como-funciona` (fila 1: captura del
-  ganador y diagrama de `participants`; fila 2: dos cards de texto),
-  `#instalar`, `#deploy` (cuatro pasos), `#preguntas`, footer.
-- El dato del evento (Data Saturday LATAM Argentina 2026, ~300 inscripciones en
-  simultáneo) es el uso real y va nombrado, a pedido de Loren. Los 1000 son una
-  prueba de carga posterior; la landing muestra los 1000 como número destacado y
-  los ~300 como contexto del evento — sin dar a entender que 300 sea un tope.
+- No hay demo en vivo: la acción principal es "Ver el código" (el repo).
+- El dato del evento (Data Saturday LATAM Argentina 2026, unas 300 personas
+  anotadas desde el celular) sale del README de la app y va en la línea chica
+  del hero. Los 1000 de la prueba de carga no están en el repo de la app y
+  quedaron fuera.
 
-## Diseño (taste skill 2.5.1)
+## Diseño (molde de la landing de truco)
 
-La página se rediseñó con el taste skill (`design-taste-frontend`) sobre el
-mismo Next 16 con export estático. Tailwind se sacó: el kit del skill es el único
-sistema de diseño.
+A pedido de Loren (2026-12-22) la página sigue el molde de
+`landing-anotadortruco`: sencilla, solo lo que la app hace para quien la usa.
+Sin diagramas, stack, instalación, deploy, preguntas ni efectos.
 
-- Kit en `public/assets/`: copias sin editar de `<skill>/assets/` (system, ui y
-  sus fragmentos, motion, backgrounds, layout, diagrams, effects, moments, icons).
-  El gate falla si se editan (`kit-edited`); los ajustes van en `public/page.css`.
-- `app/layout.tsx` enlaza los CSS del kit, el bloque `:root` que imprimió
-  `start.mjs brand --page software --bg "#f6f8fc" --ink "#0b1220" --accent "#2563eb"
-  --surface "#ffffff" --muted "#5b6472" --type instrument --radius soft`, las flags
-  del head y `backgrounds.js`. `components/KitScripts.tsx` agrega los módulos del
-  kit (system, motion, layout, diagrams/mount) en un `useEffect`, después de
-  hidratar, porque modifican el DOM.
-- `basePath`: `next.config.js` lo pone solo en Actions; los archivos de `public/`
-  pasan por `asset()` de `app/base.ts`, que agrega el mismo prefijo.
-- Deal: hero `centred` con `painterly-landscape` detrás de la captura del ticket,
-  nav `nav-centre`, footer `footer-dark` con `close-type`, ritmo `space`, botones
-  `solid`, ground `sand`, `bg-band` en
-  `#como-funciona` y `bg-dusk` en `#preguntas`. Sin fragmentos `ui/` del kit
-  (eran mocks de la app) y sin `gradient-mesh` (solo los sostenía). Moments: `liquid-type` en
-  `#evento` y `marquee-row` (el stack) al pie de `#instalar`.
-- Logo: el dado (`casino` de Material Symbols) que ya usaba la landing, en
-  `components/Logo.tsx` y `public/favicon.svg`. Los íconos de herramientas los
-  bajó `icons.mjs scan` a `public/assets/icons/`.
-- La captura de la rueda sigue siendo la de datos de ejemplo, pero la página ya
-  no lo aclara en una nota (taste no admite notas de muestra).
-
-### Volver a correr el gate
-
-Node 22, como el CI. `S` es la carpeta del skill
-(`~/.claude/skills/design-taste-frontend`).
-
-```bash
-npm run build                      # siempre antes del gate: revisa out/
-node $S/scripts/gate.mjs out/index.html
-# sin .taste-skill/ (otro clon), armarlo primero:
-node $S/scripts/gate.mjs --start out/index.html --root out --kind software \
-  --category "sorteo para eventos" --primary "Ver el repo en GitHub"
-```
-
-Los waivers van en `.taste-skill/waivers.json`, cada uno con su motivo.
-`.taste-skill/` y `shots/` están en `.gitignore`.
+- Secciones (`app/page.tsx`): header (ícono + nombre + "Ver el código"), hero
+  (h1, bajada, botón, dato del evento y la rueda), `#como-funciona` ("Un sorteo
+  en 3 pasos" + `winner.png`), `#funciones` ("Lo que trae OpenRuleta", 4
+  tarjetas + `form-ticket.png`) y el cierre con el footer en una pantalla. No
+  hay sección de capturas: las tres ya se usan arriba.
+- Tailwind CSS 3 (`tailwind.config.ts`, `postcss.config.js`). `app/globals.css`
+  tiene los tokens que lee la capa de movimiento (`--bg`, `--ink`, `--action`...),
+  las secciones de una pantalla (`.section` con `--h`/`--hm`) y los botones
+  (píldora azul, como el Spin de la rueda).
+- Del kit taste queda solo `public/assets/motion/` (copias sin tocar):
+  `motion.css` en el `<head>`, el script `ENTER` del layout y `motion.js`, que
+  `components/KitMotion.tsx` carga después de hidratar.
+- `components/Shot.tsx`: captura real en un marco de ventana simple.
+- `basePath`: `next.config.js` lo pone solo en Actions (y pasa
+  `GITHUB_ACTIONS` al cliente con `env`); todo archivo de `public/` va con el
+  prefijo `BASE` de `lib/base.ts`.
 
 ## Última revisión
+
+2026-12-22 — rehecha con el molde de la landing de truco: Tailwind con la
+paleta de la app, Montserrat, ícono de la rueda; fuera el kit taste salvo
+`motion/`, los diagramas, el stack, instalación, deploy y preguntas.
 
 2026-12-16 — solo contenido real: fuera los mocks HTML (permisos de la anon
 key, checklist de config, terminal, panel de deploy) y la barra de ventana del

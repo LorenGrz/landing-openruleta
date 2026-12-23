@@ -11,7 +11,7 @@ capturas de las apps.
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`)
-- Kit de diseño del taste skill en `public/assets/` (sin Tailwind; ver AGENTS.md)
+- Tailwind CSS 3 con la paleta de OpenRuleta y la capa de movimiento del kit taste (ver AGENTS.md)
 - TypeScript
 
 ## Desarrollo local
